@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: radial-gradient(circle at 50% 20%, #1d2642 0%, #0d111e 70%, #070910 100%);
+  color: #f8fafc;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cabinet {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  background: linear-gradient(135deg, #e11d48, #f97316);
+  color: #fff;
+  font-size: 9px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 0 #7f1d1d;
+}
+
+.brand h1 {
+  font-size: 14px;
+  color: #fde047;
+  text-shadow: 2px 2px 0 #9a3412;
+  letter-spacing: 1px;
+}
+
+.controls-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.retro-btn {
+  font-family: inherit;
+  font-size: 9px;
+  color: #f1f5f9;
+  background: #1e293b;
+  border: 2px solid #475569;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0f172a;
+  transition: transform 0.08s, background 0.12s;
+}
+
+.retro-btn:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+
+.retro-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0f172a;
+}
+
+.screen-bezel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  border: 6px solid #2b3248;
+  box-shadow:
+    0 0 0 2px #111827,
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    inset 0 0 24px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 12, 24, 0.68);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.overlay.visible {
+  display: flex;
+}
+
+.title-card {
+  text-align: center;
+  background: linear-gradient(180deg, rgba(22, 32, 58, 0.96), rgba(11, 16, 32, 0.96));
+  border: 4px solid #fde047;
+  border-radius: 12px;
+  padding: 28px 34px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.55), 0 0 30px rgba(253, 224, 71, 0.25);
+  max-width: 90%;
+}
+
+.subtitle {
+  font-size: 10px;
+  color: #38bdf8;
+  margin-bottom: 12px;
+  letter-spacing: 1.5px;
+}
+
+.game-title {
+  font-size: 26px;
+  line-height: 1.35;
+  color: #fde047;
+  text-shadow:
+    3px 3px 0 #dc2626,
+    5px 5px 0 #1e1b4b;
+  margin-bottom: 12px;
+}
+
+.tagline {
+  font-size: 9px;
+  color: #cbd5e1;
+  margin-bottom: 22px;
+}
+
+.start-btn {
+  font-family: inherit;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  border: 3px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 13px 26px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #14532d;
+  animation: pulseBtn 1.4s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+.start-btn:hover {
+  filter: brightness(1.1);
+}
+
+.start-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #14532d;
+}
+
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.key-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  font-size: 8px;
+  color: #94a3b8;
+}
+
+kbd {
+  display: inline-block;
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-family: inherit;
+  font-size: 8px;
+  margin: 0 2px;
+  box-shadow: 0 2px 0 #0f172a;
+}
+
+.bottom-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 8px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.bottom-hints strong {
+  color: #fde047;
+}

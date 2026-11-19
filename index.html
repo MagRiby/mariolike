@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Emerald World — SNES 1-1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cabinet">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">SNES 16-BIT</span>
+        <h1>SUPER EMERALD WORLD</h1>
+      </div>
+      <div class="controls-bar">
+        <button id="btn-mute" class="retro-btn" title="Toggle Music & SFX (M)">🔊 SOUND: ON</button>
+        <button id="btn-restart" class="retro-btn" title="Restart Level (R)">↺ RESTART</button>
+      </div>
+    </header>
+
+    <div class="screen-bezel">
+      <canvas id="game" width="800" height="450"></canvas>
+
+      <!-- Start Overlay -->
+      <div id="overlay-start" class="overlay visible">
+        <div class="title-card">
+          <div class="subtitle">WORLD 1-1 • EMERALD HILLS</div>
+          <h2 class="game-title">SUPER EMERALD<br/>WORLD</h2>
+          <p class="tagline">16-Bit Platformer • Graphics by Nano Banana</p>
+          <button id="btn-play" class="start-btn">PRESS START</button>
+          <div class="key-hints">
+            <span><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> Move</span>
+            <span><kbd>SPACE</kbd> / <kbd>Z</kbd> / <kbd>W</kbd> Jump</span>
+            <span><kbd>SHIFT</kbd> / <kbd>X</kbd> Sprint</span>
+            <span><kbd>M</kbd> Mute</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div id="overlay-loading" class="overlay">
+        <div class="title-card">
+          <p class="tagline">Slicing Nano Banana Sprite Sheets...</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bottom-hints">
+      <span><strong>Stomp</strong> enemies to bounce</span>
+      <span>•</span>
+      <span><strong>Kick</strong> turtle shells for combos</span>
+      <span>•</span>
+      <span><strong>Hit ? blocks</strong> for coins &amp; Super Mushroom</span>
+      <span>•</span>
+      <span><strong>Touch the Goal Ribbon</strong> to clear!</span>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="level.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
